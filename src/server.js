@@ -6,6 +6,7 @@ import userRoutes from './routes/userRoutes.js';
 import gameRoutes from './routes/gameRoutes.js';
 import genreRoutes from './routes/genreRoutes.js';
 import gameGenreRoutes from './routes/gameGenreRoutes.js';
+import libraryRoutes from './routes/libraryRoutes.js';
 
 const app = express();
 const PORT = process.env.PORT || 3000;
@@ -15,6 +16,7 @@ app.use('/api/users', userRoutes);
 app.use('/api/games', gameRoutes);
 app.use('/api/genres', genreRoutes);
 app.use('/api', gameGenreRoutes);
+app.use('/api', libraryRoutes);
 
 // Перевірка роботи сервера
 app.get('/', (req, res) => {
