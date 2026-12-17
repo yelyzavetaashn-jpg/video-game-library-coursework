@@ -3,12 +3,14 @@ import express from 'express';
 import { checkDatabaseConnection } from './config/database.js';
 
 import userRoutes from './routes/userRoutes.js';
+import gameRoutes from './routes/gameRoutes.js';
 
 const app = express();
 const PORT = process.env.PORT || 3000;
 
 app.use(express.json());
 app.use('/api/users', userRoutes);
+app.use('/api/games', gameRoutes);
 
 // Перевірка роботи сервера
 app.get('/', (req, res) => {
