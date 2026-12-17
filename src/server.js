@@ -2,10 +2,13 @@
 import express from 'express';
 import { checkDatabaseConnection } from './config/database.js';
 
+import userRoutes from './routes/userRoutes.js';
+
 const app = express();
 const PORT = process.env.PORT || 3000;
 
 app.use(express.json());
+app.use('/api/users', userRoutes);
 
 // Перевірка роботи сервера
 app.get('/', (req, res) => {
