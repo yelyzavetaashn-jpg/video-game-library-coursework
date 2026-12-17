@@ -1,0 +1,32 @@
+
+import express from 'express';
+import { checkDatabaseConnection } from './config/database.js';
+
+const app = express();
+const PORT = process.env.PORT || 3000;
+
+app.use(express.json());
+
+// Перевірка роботи сервера
+app.get('/', (req, res) => {
+    res.json({
+        message: 'Video Game Library API is running'
+    });
+});
+
+// Перевірка стану сервера та бази даних
+app.get('/health', async (req, res) => {
+    try {
+        await checkDatabaseConnection();
+        res.json({ status: 'OK', database: 'connected' });
+    } catch (error) {
+        res.status(500).json({
+            status: 'ERROR',
+            database: 'disconnected'
+        });
+    }
+});
+
+app.listen(PORT, () => {
+    console.log(`Server is running on port ${PORT}`);
+});
