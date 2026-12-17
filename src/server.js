@@ -5,6 +5,7 @@ import { checkDatabaseConnection } from './config/database.js';
 import userRoutes from './routes/userRoutes.js';
 import gameRoutes from './routes/gameRoutes.js';
 import genreRoutes from './routes/genreRoutes.js';
+import gameGenreRoutes from './routes/gameGenreRoutes.js';
 
 const app = express();
 const PORT = process.env.PORT || 3000;
@@ -13,6 +14,7 @@ app.use(express.json());
 app.use('/api/users', userRoutes);
 app.use('/api/games', gameRoutes);
 app.use('/api/genres', genreRoutes);
+app.use('/api', gameGenreRoutes);
 
 // Перевірка роботи сервера
 app.get('/', (req, res) => {
