@@ -1,16 +1,37 @@
 
 import pool from '../config/database.js';
 
-// Створення користувача
+// Створення користувача разом з особистою бібліотекою
 export async function createUser(username, email, passwordHash) {
-    const result = await pool.query(
-        `INSERT INTO users (username, email, password_hash)
-         VALUES ($1, $2, $3)
-         RETURNING id, username, email, created_at`,
-        [username, email, passwordHash]
-    );
+    const client = await pool.connect();
 
-    return result.rows[0];
+    try {
+        await client.query('BEGIN');
+
+        const userResult = await client.query(
+            `INSERT INTO users (username, email, password_hash)
+             VALUES ($1, $2, $3)
+             RETURNING id, username, email, created_at`,
+            [username, email, passwordHash]
+        );
+
+        const user = userResult.rows[0];
+
+        await client.query(
+            `INSERT INTO libraries (user_id)
+             VALUES ($1)`,
+            [user.id]
+        );
+
+        await client.query('COMMIT');
+
+        return user;
+    } catch (error) {
+        await client.query('ROLLBACK');
+        throw error;
+    } finally {
+        client.release();
+    }
 }
 
 // Отримання всіх користувачів
